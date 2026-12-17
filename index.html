@@ -14,127 +14,161 @@
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Nicholas Stanescu. I like breaking things to understand how they work.">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#ffc42e">
 <meta name="color-scheme" content="light dark">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23c8321f'/%3E%3C/svg%3E">
-<link rel="preload" href="fonts/fira-sans-Regular.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ffc42e'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fira-sans-Heavy.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
-<header class="intro">
-  <h1>Nicholas Stanescu</h1>
-  <p class="lead">I like breaking things to understand how they work, which is basically how I ended up in cybersecurity.</p>
-  <p>I'm a third-year Applied Computer Science student at HOGENT, specializing in network and system administration, and an incoming intern at Deloitte. At home I run a small server that slowly turned into a security lab.</p>
-  <p class="links">
-    <a href="mailto:nicholas.c.stanescu@gmail.com">Email</a>
-    <a href="https://github.com/nicostan15">GitHub</a>
-    <a href="https://www.linkedin.com/in/nicholas-c-stanescu/">LinkedIn</a>
-  </p>
+<header class="hero" id="hero">
+  <div class="wrap">
+    <h1>Nicholas Stanescu</h1>
+    <div class="intro">
+      <p class="lead">I like breaking things to understand how they work, which is basically how I ended up in cybersecurity.</p>
+      <div>
+        <p>Third-year Applied Computer Science student at HOGENT, specializing in network and system administration. Incoming intern at Deloitte.</p>
+        <p class="links">
+          <a href="mailto:nicholas.c.stanescu@gmail.com">Email</a>
+          <a href="https://github.com/nicostan15">GitHub</a>
+          <a href="https://www.linkedin.com/in/nicholas-c-stanescu/">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+
+    <div class="net" id="net" role="group" aria-label="My homelab">
+      <div class="you" id="you">You</div>
+      <div class="link" aria-hidden="true"></div>
+      <div class="host">
+        <span class="host-name">Proxmox host</span>
+        <div class="bus" id="bus" aria-hidden="true"></div>
+        <button type="button" class="machine" data-info="DNS for the whole house. Blocks ads and trackers before they load.">Pi-hole</button>
+        <button type="button" class="machine" id="trap">NAS-BACKUP</button>
+        <button type="button" class="machine" data-info="Streams movies and shows to the Apple TV, transcoded on the Intel GPU.">Jellyfin</button>
+        <button type="button" class="machine" data-info="Ninety days of graphs: temperatures, power use, alerts and backups.">Grafana</button>
+        <button type="button" class="machine" data-info="Java and Bedrock players on the same world, consoles too.">Minecraft</button>
+        <button type="button" class="machine" id="siem" data-info="Reads the logs of every machine here and decides who gets blocked.">Wazuh</button>
+        <button type="button" class="machine" data-info="Backs up everything each night and sends an encrypted copy offsite.">Backup Server</button>
+        <button type="button" class="machine" data-info="One page with every service, temperature and button, behind Caddy.">Dashboard</button>
+        <button type="button" class="machine" data-info="Skips the sponsored parts of YouTube videos on the Apple TV.">iSponsorBlockTV</button>
+        <button type="button" class="machine off" data-info="Switched off. It wakes up on Monday, scans the whole network and goes back to sleep.">Greenbone</button>
+      </div>
+      <div class="packet" id="packet" aria-hidden="true"></div>
+    </div>
+
+    <div class="status">
+      <p id="status" aria-live="polite">This is my homelab. Click a machine to see what it does. I'd leave NAS-BACKUP alone.</p>
+      <button type="button" class="lift" id="lift" hidden>Lift the block (<span id="count">10</span>)</button>
+    </div>
+  </div>
 </header>
 
-<main>
+<main class="wrap">
 
 <section aria-labelledby="projects">
   <h2 id="projects">Projects</h2>
 
-  <article class="row">
-    <p class="when">Jun 2026 – now</p>
-    <div class="body">
+  <article class="project">
+    <div class="head">
       <h3>Proxmox homelab</h3>
-      <p>One mini PC at home, with every service in its own container so I can break one without taking down the rest. It started as a way to stream movies. Now most of my time goes to the security side: a Wazuh SIEM watching every machine, a honeypot posing as a NAS, and a weekly Greenbone scan of the whole network.</p>
-
-      <figure class="lab" id="lab">
-        <table>
-          <caption class="sr">Machines in the homelab and what they do</caption>
-          <tbody>
-            <tr><th scope="row">Proxmox host</th><td>Runs everything below</td></tr>
-            <tr data-role="honeypot"><th scope="row">Honeypot</th><td>Pretends to be a NAS</td></tr>
-            <tr data-role="siem"><th scope="row">Wazuh</th><td>Collects logs, blocks attackers</td></tr>
-            <tr><th scope="row">Pi-hole</th><td>DNS and ad blocking</td></tr>
-            <tr><th scope="row">Dashboard</th><td>Homepage behind Caddy</td></tr>
-            <tr><th scope="row">Grafana</th><td>90 days of graphs</td></tr>
-            <tr><th scope="row">Backup Server</th><td>Daily, encrypted copy offsite</td></tr>
-            <tr><th scope="row">Jellyfin</th><td>Movies and shows</td></tr>
-            <tr><th scope="row">Minecraft</th><td>Java and Bedrock together</td></tr>
-            <tr><th scope="row">iSponsorBlockTV</th><td>Skips sponsors on the Apple TV</td></tr>
-            <tr data-role="off"><th scope="row">Greenbone</th><td>Off until Monday's scan</td></tr>
-          </tbody>
-        </table>
-        <figcaption>
-          <button type="button" id="lab-button" hidden>Log in to the honeypot</button>
-          <span id="lab-note" aria-live="polite">Nobody should ever touch the honeypot, so anyone who does gets blocked on every machine.</span>
-        </figcaption>
-      </figure>
-
-      <p>The scanner also keeps me honest about my own setup. It found that Wazuh let anyone register a new agent without a password, and proved it by registering itself. Another time the weekly scan quietly stopped working because cron couldn't find the Proxmox commands. Both are fixed and written down.</p>
-      <p class="tools">Proxmox, Debian, Wazuh, OpenCanary, Greenbone, Prometheus, Grafana, Docker, Caddy, Tailscale, Bash, Python</p>
+      <p class="when">Jun 2026 – now</p>
       <p class="links"><a href="https://github.com/nicostan15/homelab">Configs and documentation</a></p>
     </div>
-  </article>
-
-  <article class="row">
-    <p class="when">Sep – Dec 2026</p>
     <div class="body">
-      <h3>Windows Server with SQL high availability</h3>
-      <p>One <code>vagrant up</code> builds a full Windows Server 2025 domain: Active Directory, two DNS servers, DHCP and a certificate authority on three Server Core machines, plus a Windows 11 client to manage them. On top of that runs a two-node failover cluster with a SQL Server Always On availability group, behind a web app on IIS over HTTPS.</p>
-      <p>I tested it by shutting down one node at a time. The app and the database kept working without losing data.</p>
-      <p>The hardest part was a node that dropped out of the cluster after every reboot. My own firewall script turned out to be switching off the cluster's built-in rules.</p>
-      <p class="tools">Windows Server 2025, Active Directory, AD CS, Failover Clustering, SQL Server 2025, IIS, PowerShell, Vagrant</p>
-      <p class="links"><a href="https://github.com/nicostan15/Windows-Server-II-portofolio">Scripts and deployment guide</a></p>
+      <p>One mini PC at home, with every service in its own container so I can break one without taking down the rest. It started as a way to stream movies. Now most of my time goes to the security side: a Wazuh SIEM watching every machine, a honeypot posing as a NAS, and a weekly Greenbone scan of the whole network.</p>
+
+      <p>Log in to the honeypot and your IP address is blocked on every machine within two seconds, for ten minutes, with an alert on my phone. You can try that at the top of this page.</p>
+      <p>The scanner also keeps me honest about my own setup. It found that Wazuh let anyone register a new agent without a password, and proved it by registering itself. Another time the weekly scan quietly stopped working because cron couldn't find the Proxmox commands. Both are fixed and written down.</p>
+      <p class="tools">Proxmox, Debian, Wazuh, OpenCanary, Greenbone, Prometheus, Grafana, Docker, Caddy, Tailscale, Bash, Python</p>
     </div>
   </article>
 
-  <article class="row">
-    <p class="when">Sep – Dec 2026</p>
+  <article class="project">
+    <div class="head">
+      <h3>Windows Server with SQL high availability</h3>
+      <p class="when">Sep – Dec 2026</p>
+      <p class="links"><a href="https://github.com/nicostan15/Windows-Server-II-portofolio">Scripts and deployment guide</a></p>
+    </div>
     <div class="body">
+      <p>One <code>vagrant up</code> builds a full Windows Server 2025 domain: Active Directory, two DNS servers, DHCP and a certificate authority on three Server Core machines, plus a Windows 11 client to manage them. On top of that runs a two-node failover cluster with a SQL Server Always On availability group, behind a web app on IIS over HTTPS.</p>
+      <p>I tested it by shutting down one node at a time. The app and the database kept working without losing data.</p>
+
+      <div class="cluster" id="cluster" hidden>
+        <div class="box app"><strong>Web app</strong><span id="app-state">Online</span></div>
+        <div class="nodes">
+          <div class="box node"><strong>server2</strong><span class="state">Runs the database</span><button type="button">Shut down</button></div>
+          <div class="box node"><strong>server3</strong><span class="state">Standing by, in sync</span><button type="button">Shut down</button></div>
+        </div>
+        <p class="note" id="cluster-note" aria-live="polite">Try it: shut down server2.</p>
+      </div>
+
+      <p>The hardest part was a node that dropped out of the cluster after every reboot. My own firewall script turned out to be switching off the cluster's built-in rules.</p>
+      <p class="tools">Windows Server 2025, Active Directory, AD CS, Failover Clustering, SQL Server 2025, IIS, PowerShell, Vagrant</p>
+    </div>
+  </article>
+
+  <article class="project">
+    <div class="head">
       <h3>DevOps: infrastructure as code</h3>
+      <p class="when">Sep – Dec 2026</p>
+      <p class="note">Private repository because of school rules. Happy to walk you through it.</p>
+    </div>
+    <div class="body">
       <p>In a team of four we played the Ops side for a .NET web application. Ansible configures the application, database and build servers, and the same roles are used for the test environment and our cloud servers. Jenkins builds, tests and deploys the app.</p>
       <p>I worked mainly on the Ansible roles, the monitoring and the security. I added Prometheus and Grafana dashboards, central logging with Loki, and moved every password into Ansible Vault.</p>
       <p class="tools">Ansible, Vagrant, Jenkins, Prometheus, Grafana, Loki, Nginx, MariaDB, .NET</p>
-      <p class="note">Private repository because of school rules. Happy to walk you through it.</p>
     </div>
   </article>
 
-  <article class="row">
-    <p class="when">Sep 2026 – now</p>
-    <div class="body">
+  <article class="project">
+    <div class="head">
       <h3>Infrastructure automation labs</h3>
+      <p class="when">Sep 2026 – now</p>
+      <p class="note">Private repository because of school rules. Happy to walk you through it.</p>
+    </div>
+    <div class="body">
       <p>Individual lab work: a virtual network with a VyOS router, DNS, an HTTPS web server, a database and a Jenkins server, all set up through Ansible roles so it can be rebuilt from scratch. Jenkins runs in Docker and deploys a web application over SSH. Later labs moved on to a Kubernetes cluster.</p>
       <p class="tools">Ansible, Vagrant, Docker, Kubernetes, Jenkins, VyOS, Nginx, MariaDB</p>
-      <p class="note">Private repository because of school rules. Happy to walk you through it.</p>
     </div>
   </article>
 
-  <article class="row">
-    <p class="when">Apr – Jun 2026</p>
-    <div class="body">
+  <article class="project">
+    <div class="head">
       <h3>Reproducing two critical CVEs</h3>
-      <p>For a course on network pentesting and exploitation I worked with a classmate on two remote code execution vulnerabilities, in an isolated lab with a separate attacker and victim machine.</p>
-      <p><strong>Langflow, CVE-2026-33017.</strong> An auto-login bypass chained with Python code that runs without a sandbox, ending in a reverse shell.</p>
-      <p><strong>Cacti, CVE-2022-46169.</strong> A spoofed <code>X-Forwarded-For</code> header gets past the login check, and a command injection in the poller parameter does the rest.</p>
-      <p>Both write-ups include the steps to reproduce and how to defend against it.</p>
-      <p class="tools">Kali Linux, VirtualBox</p>
+      <p class="when">Apr – Jun 2026</p>
       <p class="links">
         <a href="https://github.com/Jorrit-VM/CVE-2026-33017">Langflow write-up (Dutch)</a>
         <a href="https://github.com/nicostan15/CVE-2022-46169">Cacti write-up (Dutch)</a>
       </p>
     </div>
+    <div class="body">
+      <p>For a course on network pentesting and exploitation I worked with a classmate on two remote code execution vulnerabilities, in an isolated lab with a separate attacker and victim machine.</p>
+      <p><strong>Langflow, CVE-2026-33017.</strong> An auto-login bypass chained with Python code that runs without a sandbox, ending in a reverse shell.</p>
+      <p><strong>Cacti, CVE-2022-46169.</strong> A spoofed <code>X-Forwarded-For</code> header gets past the login check, and a command injection in the poller parameter does the rest.</p>
+      <p>Both write-ups include the steps to reproduce and how to defend against it.</p>
+      <p class="tools">Kali Linux, VirtualBox</p>
+    </div>
   </article>
 
-  <article class="row">
-    <p class="when">Sep – Dec 2025</p>
-    <div class="body">
+  <article class="project">
+    <div class="head">
       <h3>System Engineering Project</h3>
+      <p class="when">Sep – Dec 2025</p>
+    </div>
+    <div class="body">
       <p>A complete company network, designed and automated as a group. Cisco routers and switches with separate VLANs for management, DMZ, employees and servers, where each VLAN can only reach what it needs.</p>
       <p>Behind it: redundant domain controllers with DHCP failover, NetBox filled through its API instead of a spreadsheet, and WordPress on Docker behind a reverse proxy. The virtual machines are created by scripts, so the whole lab can be rebuilt without touching a GUI.</p>
       <p class="tools">Cisco IOS, Active Directory, NetBox, Docker, Nginx, MariaDB, TFTP, PowerShell</p>
     </div>
   </article>
 
-  <article class="row">
-    <p class="when">Feb – Jun 2025</p>
-    <div class="body">
+  <article class="project">
+    <div class="head">
       <h3>Alhambra dice game</h3>
+      <p class="when">Feb – Jun 2025</p>
+    </div>
+    <div class="body">
       <p>A digital version of the board game, built in Java with a team. The interface, game logic and data are separate layers, with a MySQL database and JUnit tests. We drew the UML first, which felt slow at the time but saved a lot of rewriting later.</p>
       <p class="tools">Java, MySQL, JUnit, UML</p>
     </div>
@@ -180,10 +214,12 @@
 </main>
 
 <footer>
-  <p class="lead">Always up for a chat about pentesting, networking, or homelab disasters.</p>
-  <p><a href="mailto:nicholas.c.stanescu@gmail.com">nicholas.c.stanescu@gmail.com</a></p>
+  <div class="wrap">
+    <p class="big">Always up for a chat about pentesting, networking, or homelab disasters.</p>
+    <p><a href="mailto:nicholas.c.stanescu@gmail.com">nicholas.c.stanescu@gmail.com</a></p>
+  </div>
 </footer>
 
-<script src="lab.js"></script>
+<script src="lab.js?v=2"></script>
 </body>
 </html>
