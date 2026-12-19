@@ -18,7 +18,7 @@
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Ccircle cx='8' cy='8' r='6' fill='%23ffc42e'/%3E%3C/svg%3E">
 <link rel="preload" href="fonts/fira-sans-Heavy.woff" as="font" type="font/woff" crossorigin>
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 
@@ -116,6 +116,26 @@
     </div>
     <div class="body">
       <p>In a team of four we played the Ops side for a .NET web application. Ansible configures the application, database and build servers, and the same roles are used for the test environment and our cloud servers. Jenkins builds, tests and deploys the app.</p>
+
+      <div class="pipeline" id="pipeline" hidden>
+        <ol class="stages">
+          <li data-log="Checking out the production branch from GitHub…">Checkout</li>
+          <li data-log="Restoring NuGet packages and building the solution in Release…">Build</li>
+          <li data-log="Running unit and component tests…">Test</li>
+          <li data-log="Publishing the server with the Blazor client and packaging it…">Publish</li>
+          <li data-log="Copying the package to the app server and restarting the service…">Deploy</li>
+          <li data-log="Checking that the service is running…">Verify</li>
+          <li data-log="Sending the result to Discord and Teams…">Notify</li>
+        </ol>
+        <div class="pipe-foot">
+          <div class="box site"><strong>Web app</strong><span id="site-state">Build #12 is live</span></div>
+          <div class="pipe-buttons">
+            <button type="button" id="push-good">Push a commit</button>
+            <button type="button" id="push-bad">Push a commit that breaks a test</button>
+          </div>
+        </div>
+        <p class="note" id="pipe-log" aria-live="polite">Push a commit and Jenkins takes it from there. The real pipeline checks GitHub every five minutes; this replay skips the wait.</p>
+      </div>
       <p>I worked mainly on the Ansible roles, the monitoring and the security. I added Prometheus and Grafana dashboards, central logging with Loki, and moved every password into Ansible Vault.</p>
       <p class="tools">Ansible, Vagrant, Jenkins, Prometheus, Grafana, Loki, Nginx, MariaDB, .NET</p>
     </div>
@@ -221,6 +241,6 @@
   </div>
 </footer>
 
-<script src="lab.js?v=2"></script>
+<script src="lab.js?v=3"></script>
 </body>
 </html>

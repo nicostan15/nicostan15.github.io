@@ -128,3 +128,59 @@
   draw();
   cluster.hidden = false;
 })();
+
+// Jenkins pipeline demo, following the stages of our real Jenkinsfile.
+(function () {
+  const root = document.getElementById("pipeline");
+  const stages = [...root.querySelectorAll(".stages li")];
+  const log = document.getElementById("pipe-log");
+  const site = root.querySelector(".site"), siteState = document.getElementById("site-state");
+  const buttons = [document.getElementById("push-good"), document.getElementById("push-bad")];
+  const wait = (ms) => new Promise((done) => setTimeout(done, ms));
+  const times = [700, 1300, 1100, 900, 1100, 600, 500];
+  let live = 12, next = 13;
+
+  async function run(broken) {
+    const build = next++;
+    buttons.forEach((b) => (b.disabled = true));
+    site.classList.remove("fresh");
+    stages.forEach((s) => (s.className = ""));
+    for (let i = 0; i < stages.length; i++) {
+      const s = stages[i];
+      const notify = i === stages.length - 1;
+      if (broken && notify) {
+        s.className = "run";
+        log.textContent = "Sending the failure to Discord and Teams…";
+        await wait(times[i]);
+        s.className = "ok";
+        break;
+      }
+      s.style.setProperty("--t", times[i] + "ms");
+      s.className = "run";
+      log.textContent = `Build #${build}: ${s.dataset.log}`;
+      await wait(times[i]);
+      if (broken && s.textContent === "Test") {
+        s.className = "fail";
+        log.textContent = `Build #${build} failed in stage Test. Nothing gets deployed.`;
+        await wait(1200);
+        stages.slice(i + 1, -1).forEach((r) => (r.className = "skip"));
+        i = stages.length - 2;
+        continue;
+      }
+      s.className = "ok";
+      if (s.textContent === "Deploy") {
+        live = build;
+        siteState.textContent = `Build #${live} is live`;
+        site.classList.add("fresh");
+      }
+    }
+    log.textContent = broken
+      ? `Build #${build} failed in stage Test and the team got a message. Build #${live} stays online, so visitors never see the broken version.`
+      : `Build #${build} is live, tested and checked, and the team got a message. No one had to log in to a server.`;
+    buttons.forEach((b) => (b.disabled = false));
+  }
+
+  buttons[0].addEventListener("click", () => run(false));
+  buttons[1].addEventListener("click", () => run(true));
+  root.hidden = false;
+})();

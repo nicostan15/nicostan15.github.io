@@ -189,3 +189,39 @@ footer p:last-child { font-size: 1.25rem; font-weight: 500; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; }
 }
+
+/* Jenkins pipeline demo */
+
+.pipeline { margin: 1.75rem 0; }
+.stages { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: 0.4rem; counter-reset: none; }
+.stages li {
+  position: relative;
+  padding: 0.55rem 0.2rem;
+  border: 2px solid var(--ink);
+  text-align: center;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: background-color 0.2s, color 0.2s;
+}
+.stages li.run { background: var(--honey); border-color: var(--honey); color: var(--night); }
+.stages li.ok { background: var(--ink); color: var(--page); }
+.stages li.fail { background: var(--red); border-color: var(--red); color: #fff; }
+.stages li.skip { border-style: dashed; color: var(--muted); }
+.stages li.run::after { content: ""; position: absolute; left: 0; bottom: -2px; height: 3px; background: var(--night); animation: fill var(--t, 0.8s) linear forwards; }
+@keyframes fill { from { width: 0; } to { width: 100%; } }
+
+.pipe-foot { display: grid; grid-template-columns: 1fr auto; gap: 1rem; align-items: stretch; margin-top: 1rem; }
+.site { grid-template-columns: 1fr; align-content: center; transition: background-color 0.25s, color 0.25s; }
+.site.fresh { background: var(--honey); border-color: var(--honey); color: var(--night); }
+.pipe-buttons { display: grid; gap: 0.5rem; }
+.pipe-buttons button { padding: 0.45rem 0.9rem; border: 2px solid var(--ink); background: none; font-weight: 500; text-align: left; }
+.pipe-buttons button:hover:not(:disabled) { background: var(--ink); color: var(--page); }
+.pipe-buttons button:disabled { opacity: 0.45; cursor: default; }
+.pipeline .note { margin-top: 0.75rem; min-height: 3em; }
+
+@media (max-width: 50rem) {
+  .stages { grid-template-columns: repeat(4, 1fr); }
+  .pipe-foot { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .stages li.run::after { animation: none; width: 100%; } }
